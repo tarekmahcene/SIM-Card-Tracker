@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIM Card Tracker — Baladna</title>
+<meta name="theme-color" content="#7a1f27">
+<link rel="icon" type="image/png" href="/img/logo.png">
+<link rel="apple-touch-icon" href="/img/logo.png">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="login-view">
+  <form class="login-box" id="login-form">
+    <img class="login-logo" src="/img/logo.png" alt="Baladna">
+    <h1>SIM Card Tracker</h1>
+    <p class="login-sub">Sign in to manage SIM, M2M &amp; IHD cards</p>
+    <label for="login-email">Email</label>
+    <input type="text" id="login-email" autocomplete="username" required>
+    <label for="login-password">Password</label>
+    <input type="password" id="login-password" autocomplete="current-password" required>
+    <button type="submit" class="btn">Log in</button>
+    <div id="login-error"></div>
+  </form>
+</div>
+
+<div id="app-view" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="/img/logo.png" alt="Baladna">
+      <h1>SIM Card Tracker</h1>
+    </div>
+    <div class="user-chip">
+      <span id="current-user"></span>
+      <button class="btn secondary small" id="change-pw-btn">Change password</button>
+      <button class="btn secondary small" id="logout-btn">Log out</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    <button data-tab="sims">SIM Cards</button>
+    <button data-tab="employees">Employees</button>
+    <button data-tab="m2m">M2M Cards</button>
+    <button data-tab="ihd">IHD Cards</button>
+    <button data-tab="users" id="tab-users-btn" hidden>Users</button>
+    <button data-tab="audit" id="tab-audit-btn" hidden>Activity Log</button>
+  </nav>
+
+  <main>
+    <section id="tab-dashboard" class="tab-panel"></section>
+    <section id="tab-sims" class="tab-panel" hidden></section>
+    <section id="tab-employees" class="tab-panel" hidden></section>
+    <section id="tab-m2m" class="tab-panel" hidden></section>
+    <section id="tab-ihd" class="tab-panel" hidden></section>
+    <section id="tab-users" class="tab-panel" hidden></section>
+    <section id="tab-audit" class="tab-panel" hidden></section>
+  </main>
+</div>
+
+<dialog id="modal">
+  <form method="dialog" id="modal-form">
+    <div class="modal-header">
+      <h2 id="modal-title">Edit</h2>
+      <button type="button" class="btn secondary small" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="form-error" id="modal-error" style="padding:0 1.4rem"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn secondary" id="modal-cancel">Cancel</button>
+      <button type="submit" class="btn" id="modal-save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
