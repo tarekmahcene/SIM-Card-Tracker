@@ -58,6 +58,28 @@ async function fillDechargePdf(row) {
   whiteOut(92, 236, 100, 14);
   draw(formatToday(), 94, 240);
 
+  // The template's content runs close to the true page edge, and most printers have a
+  // few millimeters they physically can't print to — cropping whatever sits there.
+  // Growing the page (an earlier attempt) only helps if the print dialog is set to
+  // scale-to-fit; at "actual size" it does nothing, since the printer just truncates
+  // a fixed distance from the top regardless of how tall the page claims to be. The
+  // reliable fix is to shrink the whole filled page inward so real content sits well
+  // inside any printer's margin no matter how it's printed: embed the finished page
+  // as an object and redraw it, scaled down and centered, onto a fresh same-size page.
+  const { width, height } = page.getSize();
+  const embedded = await pdfDoc.embedPage(page);
+  const INSET = 0.92; // ~4% margin on every side
+  const drawWidth = width * INSET;
+  const drawHeight = height * INSET;
+  const freshPage = pdfDoc.insertPage(0, [width, height]);
+  freshPage.drawPage(embedded, {
+    x: (width - drawWidth) / 2,
+    y: (height - drawHeight) / 2,
+    width: drawWidth,
+    height: drawHeight,
+  });
+  pdfDoc.removePage(1);
+
   return pdfDoc.save();
 }
 
